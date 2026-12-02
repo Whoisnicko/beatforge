@@ -1,0 +1,34 @@
+# BEATFORGE — Playbook
+
+Estado: v0.1 publicado en GitHub main; despliegue Cloudflare pendiente de confirmación.
+
+- GitHub: https://github.com/Whoisnicko/beatforge — rama de producción: main.
+- Cloudflare: URL de producción pendiente de confirmación por el usuario.
+- Documento de concepto: BEATFORGE.md.
+
+## Fases sugeridas (prototipo inicial realizado)
+0. Validación de licencias y diseño de mecánica.
+1. Prueba técnica de análisis de audio local y sincronización.
+2. Prototipo jugable con tres carriles, puntuación y calibración.
+3. Generación de patrones por dificultad y pruebas con géneros diversos.
+4. Arte, efectos y adaptación a pantallas/controles.
+5. QA, documentación, repositorio y despliegue.
+
+## Criterios de primera prueba
+- Reproducción de pistas autorizadas sin subir archivos al servidor.
+- Notas alineadas al audio, incluso al variar el rendimiento gráfico.
+- Patrones reproducibles y jugables en tres dificultades.
+- Corrección manual de desfase y tempo si el análisis automático falla.
+- Ninguna integración de Spotify sin autorización expresa.
+
+## Ejecutar v0.1
+Abrir public/index.html en Chrome o Edge y pulsar Jugar. A/D o flechas: movimiento; espacio: ataque; Q: hechizo; Esc: salir. Se puede cargar un archivo autorizado.
+
+## Checklist de playtest
+- Demo audible, sincronía, controles, esquives, jefe, Q.
+- Cargar canciones de distintos géneros y comprobar precisión.
+- Micrófono opcional: probar permisos y latencia; reconocimiento puede ser remoto.
+- Verificar el commit desplegado y URL HTTPS de producción.
+
+## Despliegue de producción
+Todos los cambios validados se publican directamente en main, sin ramas de preview por defecto. Cloudflare Workers: conectar el repositorio, rama main, raíz /, sin build, comando npx wrangler deploy. Cloudflare Pages (alternativa): rama main, preset None, sin build, salida public. El juego no requiere dependencias ni secretos. Desactivar previews si se desea exclusivamente producción. Confirmar el dominio y comprobar audio y micrófono en HTTPS.

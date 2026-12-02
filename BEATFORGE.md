@@ -1,0 +1,36 @@
+# BEATFORGE — Your Music, Your Challenge
+
+Estado: prototipo jugable v0.1. Fecha: 2026-12-01. Nombre provisional.
+
+## Visión
+Juego web de ritmo que convierte automáticamente una canción elegida por el jugador en un desafío sincronizado con su estructura musical. No requiere niveles diseñados manualmente para cada canción.
+
+## Motor propuesto
+1. Importar audio local autorizado (MP3/WAV) y decodificarlo mediante Web Audio API.
+2. Detectar pulsos, tempo, ataques sonoros, intensidad y secciones; estimar confianza de detección.
+3. Generar un mapa de notas reproducible con reglas de dificultad, densidad y patrones jugables.
+4. Sincronizar eventos y renderizado con el reloj de audio; calibrar latencia de entrada.
+5. Evaluar precisión, combo y puntuación; permitir repetir una canción.
+
+## Prototipo sugerido
+Cuatro carriles, teclado y diseño adaptable; tres dificultades; 3 pistas autorizadas de prueba; análisis local sin subir audio. No requiere IA generativa ni servidor para el primer prototipo.
+
+## Spotify: bloqueo
+La política de Spotify prohíbe aplicaciones de videojuegos, análisis de contenido y sincronización audiovisual. El acceso a Audio Analysis y Audio Features para nuevos casos de uso también fue restringido el 27/11/2024. No integrar Spotify sin autorización expresa y derechos necesarios. Alternativa inicial: archivos locales de uso autorizado y catálogo con licencias compatibles.
+
+Fuentes: https://developer.spotify.com/policy ; https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
+
+## Decisiones pendientes
+Estilo visual, mecánica definitiva (carriles, nave o combate), fuentes musicales autorizadas, plataformas y alcance comercial. 
+
+## Slice v0.1 — 2 de diciembre de 2026
+- Archivo autónomo: BEATFORGE-slice.html. Canvas 2D de tres carriles, audio original sintetizado de 34 s, importación local, detección simple de transitorios, puntuación, maná, esquive y jefe.
+- Cuatro etapas por porcentaje de duración, no por reconocimiento real de estribillos. Patrón de carriles determinista.
+- Voz experimental mediante SpeechRecognition (puede usar servicio remoto); alternativa Q.
+- QA automatizado Chromium: 64 eventos en demo, ataque y salida; WAV sintético 8 s: 14 eventos, final y jefe derrotado; ancho 390 px sin desbordamiento, sin errores JS. No validado micrófono real ni repertorio musical amplio.
+- Próximo paso: playtest humano, calibración y análisis musical más robusto.
+
+## Publicación
+- Repositorio: https://github.com/Whoisnicko/beatforge
+- Rama de producción: main. Fuente: public/index.html (mismo HTML v0.1).
+- Cloudflare: configuración de assets estáticos incluida; URL de producción pendiente de confirmar.
