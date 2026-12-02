@@ -1,9 +1,9 @@
 # BEATFORGE — Playbook
 
-Estado: v0.1 publicado en GitHub main; despliegue Cloudflare pendiente de confirmación.
+Estado: v0.1 publicado en GitHub main; Cloudflare operativo según confirmación del usuario.
 
 - GitHub: https://github.com/Whoisnicko/beatforge — rama de producción: main.
-- Cloudflare: URL de producción pendiente de confirmación por el usuario.
+- Cloudflare: https://beatforge.nickuz.workers.dev (confirmada por el usuario; verificación HTTP independiente no disponible).
 - Documento de concepto: BEATFORGE.md.
 
 ## Fases sugeridas (prototipo inicial realizado)
@@ -31,4 +31,4 @@ Abrir public/index.html en Chrome o Edge y pulsar Jugar. A/D o flechas: movimien
 - Verificar el commit desplegado y URL HTTPS de producción.
 
 ## Despliegue de producción
-Todos los cambios validados se publican directamente en main, sin ramas de preview por defecto. Cloudflare Workers: conectar el repositorio, rama main, raíz /, sin build, comando npx wrangler deploy. Cloudflare Pages (alternativa): rama main, preset None, sin build, salida public. El juego no requiere dependencias ni secretos. Desactivar previews si se desea exclusivamente producción. Confirmar el dominio y comprobar audio y micrófono en HTTPS.
+Todos los cambios validados se publican directamente en main, sin ramas de preview por defecto. Cloudflare Workers: conectar el repositorio, rama main, raíz /, sin build, comando npx wrangler deploy. Cloudflare Pages (alternativa): rama main, preset None, sin build, salida public. El juego no requiere dependencias ni secretos. Desactivar previews si se desea exclusivamente producción. Usar el dominio de producción indicado arriba y comprobar audio y micrófono en HTTPS.
