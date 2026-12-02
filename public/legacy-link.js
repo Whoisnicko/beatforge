@@ -1,0 +1,1 @@
+(()=>{const a=document.createElement('a');a.href='./';a.textContent='← Arcade';a.style.cssText='color:#83e9d1;font-weight:700;text-decoration:none';document.querySelector('header').prepend(a);})();
