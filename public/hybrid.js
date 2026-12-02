@@ -1,6 +1,6 @@
 'use strict';
 // Additive gameplay director: classic v0.1 remains available.
-const hybridEnabled=()=>$('gameMode').value==='hybrid';
+const hybridEnabled=()=>['hybrid','adventure'].includes($('gameMode').value);
 const base={demo:demoBuffer,build,reset,update,draw,attack,magic,move,controls,end};
 const RULES={split:.48,firstBoss:.22,waveEvery:7,moveSpeed:240,dashSpeed:780,dashTime:.22,dashCooldown:.9,range:245,damage:1,contactCooldown:.65,xpPerLevel:4,maxEnemies:70};
 let arena,splitAt=Infinity,guardHeld=false,guardUntil=-99,guardReady=-99,jumpAt=-99,previousTime=0;
@@ -8,10 +8,10 @@ const keys=new Set();
 function freshArena(){return {active:false,x:450,y:260,tx:450,ty:260,foes:[],shots:[],gems:[],xp:0,level:1,kills:0,beat:0,last:0,lastDamage:-99,dashUntil:-99,dashReady:-99,dx:0,dy:0,noticeUntil:0};}
 arena=freshArena();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const inArena=()=>hybridEnabled()&&arena.active&&mode==='playing';
+const inArena=()=>hybridEnabled()&&arena.active&&mode==='playing'&&($('gameMode').value!=='adventure'||chapter===2);
 demoBuffer=function(){
  if(!hybridEnabled())return base.demo();
- const rate=22050,sections=[{n:16,bpm:108},{n:16,bpm:132},{n:24,bpm:156},{n:16,bpm:120}],beats=[];let time=1;
+ const rate=22050,sections=$('gameMode').value==='adventure'?[{n:32,bpm:108},{n:40,bpm:132},{n:48,bpm:156},{n:40,bpm:120}]:[{n:16,bpm:108},{n:16,bpm:132},{n:24,bpm:156},{n:16,bpm:120}],beats=[];let time=1;
  for(const s of sections)for(let k=0;k<s.n;k++){beats.push({t:time,step:60/s.bpm,section:sections.indexOf(s)});time+=60/s.bpm;}
  const b=ctx().createBuffer(1,Math.ceil((time+1)*rate),rate),a=b.getChannelData(0);
  let seed=410;const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*2-1};
