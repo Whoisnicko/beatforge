@@ -37,3 +37,10 @@ Estilo visual, mecánica definitiva (carriles, nave o combate), fuentes musicale
 
 ## v0.2 — Dynamic Gameplay (2026-12-02)
 Playtest v0.1: diversión 6/10, sincronización 9/10, jugabilidad 7/10, potencial 7/10. Se conserva modo clásico seleccionable; híbrido por defecto. Rhythm Rush → Rhythm Survival al ~48% de la canción (en un pulso detectado), vida/maná/puntos compartidos. Flechas principales, espacio ataque, abajo bloqueo, arriba esquive, Q magia. Arena libre: mouse, clic dash, ataques por pulsación, XP y mejora automática, flechas alternativas. Demo con 108/132/156/120 BPM; archivos importados sin cambiar tempo. No reconoce aún estructura musical real: transición por tiempo aproximado y pulsos. Micrófono pendiente de validación real. QA: revisión de código y verificación de archivos publicados; playtest de navegador pendiente. URL: https://beatforge.nickuz.workers.dev.
+
+## v0.3 — Responsive viewport (2026-12-02)
+- Elimina ancho fijo de 1000px. En escritorio ancho usa HUD y controles laterales; en ventanas pequeñas se apilan.
+- Canvas escalado proporcionalmente al espacio real, coordenadas lógicas 900×470 intactas; render de alta densidad (DPR hasta 3). Botón de pantalla completa, alternativa F11. El cálculo de mouse existente sigue usando el rectángulo visual del canvas.
+- Sin cambios al análisis musical ni a las mecánicas de v0.2; hybrid.js se conserva.
+- QA local Chromium en maqueta equivalente de layout basada en el HTML v0.1 y estructura v0.2: 11 configuraciones de viewport/DPR (390×844 a 3840×2160), proporción conservada, sin desbordamiento horizontal ni vertical en escritorio ni errores JS, resize durante reproducción clásica correcto. Canvas a 1920×1080: 1606×839; 2560×1440: 2246×1173; 3440×1440: 2510×1311. Pendiente verificar juego híbrido completo, pantalla completa real y despliegue en Cloudflare.
+- Playtest: repetir checklist v0.2, agregar resize, resolución, puntero, fullscreen. Producción: https://beatforge.nickuz.workers.dev.
