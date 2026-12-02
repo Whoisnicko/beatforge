@@ -34,3 +34,6 @@ Estilo visual, mecánica definitiva (carriles, nave o combate), fuentes musicale
 - Repositorio: https://github.com/Whoisnicko/beatforge
 - Rama de producción: main. Fuente: public/index.html (mismo HTML v0.1).
 - Cloudflare: configuración de assets estáticos incluida; producción en https://beatforge.nickuz.workers.dev, confirmada por el usuario.
+
+## v0.2 — Dynamic Gameplay (2026-12-02)
+Playtest v0.1: diversión 6/10, sincronización 9/10, jugabilidad 7/10, potencial 7/10. Se conserva modo clásico seleccionable; híbrido por defecto. Rhythm Rush → Rhythm Survival al ~48% de la canción (en un pulso detectado), vida/maná/puntos compartidos. Flechas principales, espacio ataque, abajo bloqueo, arriba esquive, Q magia. Arena libre: mouse, clic dash, ataques por pulsación, XP y mejora automática, flechas alternativas. Demo con 108/132/156/120 BPM; archivos importados sin cambiar tempo. No reconoce aún estructura musical real: transición por tiempo aproximado y pulsos. Micrófono pendiente de validación real. QA: revisión de código y verificación de archivos publicados; playtest de navegador pendiente. URL: https://beatforge.nickuz.workers.dev.
