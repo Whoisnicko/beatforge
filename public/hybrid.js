@@ -3,7 +3,7 @@
 const hybridEnabled=()=>$('gameMode').value==='hybrid';
 const base={demo:demoBuffer,build,reset,update,draw,attack,magic,move,controls,end};
 const RULES={split:.48,firstBoss:.22,waveEvery:7,moveSpeed:240,dashSpeed:780,dashTime:.22,dashCooldown:.9,range:245,damage:1,contactCooldown:.65,xpPerLevel:4,maxEnemies:70};
-let arena,splitAt=Infinity,guardHeld=false,guardUntil=-99,jumpAt=-99,previousTime=0;
+let arena,splitAt=Infinity,guardHeld=false,guardUntil=-99,guardReady=-99,jumpAt=-99,previousTime=0;
 const keys=new Set();
 function freshArena(){return {active:false,x:450,y:260,tx:450,ty:260,foes:[],shots:[],gems:[],xp:0,level:1,kills:0,beat:0,last:0,lastDamage:-99,dashUntil:-99,dashReady:-99,dx:0,dy:0,noticeUntil:0};}
 arena=freshArena();
@@ -32,9 +32,9 @@ build=function(beats,d){
  const boss=e.t>=d*RULES.firstBoss;if(boss){bossIndex++;if(bossIndex%RULES.waveEvery===0)return {...e,kind:'dodge',wave:true,phase:'RHYTHM RUSH · JEFE'};return {...e,kind:i%5===3?'dodge':'boss',phase:'RHYTHM RUSH · JEFE'};}
  return {...e,phase:'RHYTHM RUSH'};});
 };
-reset=function(){base.reset();arena=freshArena();guardHeld=false;guardUntil=jumpAt=-99;keys.clear();previousTime=0;};
+reset=function(){base.reset();arena=freshArena();guardHeld=false;guardUntil=guardReady=jumpAt=-99;keys.clear();previousTime=0;};
 controls=function(){base.controls();$('gameMode').disabled=mode==='playing'||analyzing;$('guard').disabled=$('dash').disabled=mode!=='playing'||!hybridEnabled();};
-function guard(){if(mode==='playing'&&hybridEnabled()&&!arena.active){guardUntil=clock()+.40;feedbackNow('AEGIS · BLOQUEO');}}
+function guard(){if(mode==='playing'&&hybridEnabled()&&!arena.active){const t=clock();if(t<guardReady)return;guardUntil=t+.40;guardReady=t+.85;feedbackNow('AEGIS · BLOQUEO');}}
 function dash(){if(mode!=='playing'||!hybridEnabled())return;let t=clock();
  if(!arena.active){if(t-jumpAt>.9){jumpAt=t;feedbackNow('ESQUIVE RÁPIDO');}return;}
  if(t<arena.dashReady)return;let dx=arena.tx-arena.x,dy=arena.ty-arena.y,d=Math.hypot(dx,dy);
@@ -62,10 +62,10 @@ function arenaTick(t){const dt=clamp(t-arena.last,0,.065);arena.last=t;
 }
 update=function(t){if(!hybridEnabled())return base.update(t);if(t>=splitAt&&!arena.active){for(const e of events.slice(idx)){if(e.t>=splitAt)break;if(!e.done){if(e.kind==='dodge'&&!e.wave&&lane!==e.lane)success(e,true);else fail(e);}}while(idx<events.length&&events[idx].t<splitAt)idx++;enterArena(t);}
  if(arena.active){arenaTick(t);return;}
- for(let i=idx;i<events.length;i++){const e=events[i];if(e.t>t)break;if(!e.done&&e.wave){const safe=guardHeld||t<=guardUntil||t-jumpAt<=.26;if(safe){success(e,true);feedbackNow('¡ONDA EVITADA!');}else{fail(e);hp=Math.max(0,hp-7);feedbackNow('ONDA EXPANSIVA');}hud();}}
+ for(let i=idx;i<events.length;i++){const e=events[i];if(e.t>t)break;if(!e.done&&e.wave){const safe=t<=guardUntil||t-jumpAt<=.26;if(safe){success(e,true);feedbackNow('¡ONDA EVITADA!');}else{fail(e);hp=Math.max(0,hp-7);feedbackNow('ONDA EXPANSIVA');}hud();}}
  base.update(t);if(mode==='playing'){$('phase').textContent=t>=duration*RULES.firstBoss?'RHYTHM RUSH · JEFE':'RHYTHM RUSH';$('timing').textContent='↓ Bloqueo · ↑ Esquive · ±170 ms';}
 };
-attack=function(){if(inArena())return;return base.attack();};
+attack=function(){if(inArena())return;if(hybridEnabled()&&mode==='playing'&&clock()<=guardUntil)return;return base.attack();};
 magic=function(){if(!inArena())return base.magic();if(mana<40)return;const t=clock();mana-=40;spellAt=t;for(const e of arena.foes){if(Math.hypot(e.x-arena.x,e.y-arena.y)<180){e.hp-=3;if(e.hp<=0)earn(e);}}arena.foes=arena.foes.filter(e=>e.hp>0);feedbackNow('IGNIS · ONDA DE FUEGO');hud();};
 move=function(d){if(inArena()){arena.tx=clamp(arena.x+d*110,18,W-18);return;}base.move(d);};
 end=function(reason){const survival=arena.active&&hybridEnabled(),level=arena.level,kills=arena.kills;base.end(reason);if(survival){const p=document.createElement('p');p.textContent='Survival · nivel '+level+' · '+kills+' enemigos eliminados';$('message').append(p);}};
@@ -84,7 +84,7 @@ function drawArena(t){g.fillStyle='#111b29';g.fillRect(0,0,W,H);for(let x=0;x<W;
 }
 draw=function(t){if(inArena()){drawArena(t);return;}base.draw(t);if(mode!=='playing'||!hybridEnabled())return;
  for(let i=idx;i<events.length;i++){const e=events[i],dt=e.t-t;if(dt>LEAD)break;if(!e.wave||e.done||dt<0)continue;let y=LINE-dt/LEAD*330;g.fillStyle='#e2768950';g.fillRect(180,y-11,540,22);line(180,y,720,y,'#ff91a5',4);text('ONDA · ↓ / ↑',450,y-16,14,'#ffb7c3');}
- if(guardHeld||t<=guardUntil)circle(LANES[lane],LINE+25,31,null,'#9acaff');if(t-jumpAt<.26)circle(LANES[lane],LINE+25,27,null,'#ffdb92');
+ if(t<=guardUntil)circle(LANES[lane],LINE+25,31,null,'#9acaff');if(t-jumpAt<.26)circle(LANES[lane],LINE+25,27,null,'#ffdb92');
  if(splitAt-t<2&&splitAt>t)text('TRANSICIÓN A ARENA LIBRE',450,145,20,'#e8d0ff');
 };
 function target(e){const r=canvas.getBoundingClientRect();arena.tx=clamp((e.clientX-r.left)*W/r.width,18,W-18);arena.ty=clamp((e.clientY-r.top)*H/r.height,18,H-18);}
