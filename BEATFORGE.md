@@ -33,4 +33,4 @@ Estilo visual, mecánica definitiva (carriles, nave o combate), fuentes musicale
 ## Publicación
 - Repositorio: https://github.com/Whoisnicko/beatforge
 - Rama de producción: main. Fuente: public/index.html (mismo HTML v0.1).
-- Cloudflare: configuración de assets estáticos incluida; URL de producción pendiente de confirmar.
+- Cloudflare: configuración de assets estáticos incluida; producción en https://beatforge.nickuz.workers.dev, confirmada por el usuario.
